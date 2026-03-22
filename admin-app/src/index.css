@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-bg: #1e293b;
+  --main-bg: #f0fdf4;
+  --emerald: #10b981;
+  --rose: #ef4444;
+  --border: #e2e8f0;
+}
+
+html {
+  font-size: 13.5px; /* Global shrink */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--main-bg);
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Admin Layout ── */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  color: white;
+  z-index: 50;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 220px;
+  background-color: var(--main-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography (Bigger -> Smaller) ── */
+h1 { font-size: 1.5rem !important; font-weight: 800; }
+h2 { font-size: 1.25rem !important; font-weight: 800; }
+h3 { font-size: 1.1rem !important; font-weight: 700; }
+p { font-size: 0.85rem; line-height: 1.5; }
+
+/* ── Sidebar Links ── */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.nav-link:hover { color: white; }
+
+.nav-link.active {
+  color: var(--emerald);
+  border-left-color: var(--emerald);
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+/* ── Stat Cards ── */
+.stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.stat-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: #e2e8f0;
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Buttons ── */
+.btn-approve {
+  background-color: var(--emerald);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.btn-reject {
+  background-color: var(--rose);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+/* ── Tables ── */
+.admin-table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  color: #64748b;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* ── Badges ── */
+.badge-pill {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sidebar-badge {
+  background-color: var(--rose);
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  margin-left: auto;
+}
+
+/* ── Status Pills ── */
+.status-placed { background-color: #dbeafe; color: #1e40af; }
+.status-delivered { background-color: #dcfce7; color: #166534; }
+.status-cancelled { background-color: #fee2e2; color: #991b1b; }
